@@ -1,0 +1,15 @@
+<?php
+$DB_HOST = 'localhost';
+$DB_USER = 'career_user';     // your MySQL username
+$DB_PASS = 'StrongPass123';   // your MySQL password
+$DB_NAME = 'career_platform'; // your database name
+
+$mysqli = new mysqli($DB_HOST, $DB_USER, $DB_PASS, $DB_NAME);
+
+if ($mysqli->connect_errno) {
+    error_log("DB connection failed: " . $mysqli->connect_error);
+    die("Database connection failed. Check logs.");
+}
+
+$mysqli->set_charset('utf8mb4');
+?>

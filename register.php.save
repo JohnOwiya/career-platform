@@ -1,0 +1,28 @@
+<?php
+require __DIR__ . '/includes/db_connect.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $fullname = $mysqli->real_escape_string($_POST['fullname']);
+    $email = $mysqli->real_escape_string($_POST['email']);
+    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+
+    $stmt = $mysqli->prepare("INSERT INTO users (fullname,email,password,role) VALUES (?, ?, ?, 'student')");
+    $stmt->bind_param('sss', $fullname, $email, $password);
+    if ($stmt->execute()) {
+        header('Location: login.php?registered=1');
+        exit;
+    } else {
+        $error = "Registration failed: " . $stmt->error;
+    }
+}
+?>
+<!doctype html><html><head><meta charset="utf-8"><title>Register</title></head><body>
+<h2>Register</h2>
+<?php if (!empty($error)) echo "<p style='color:red;'>$error</p>"; ?>
+<form method="post">
+ Full name: <input name="fullname" required><br>
+ Email: <input type="email" name="email" required><br>
+ Password: <input type="password" name="password" required><br>
+ <button>Register</button>
+</form>
+</body></html>
